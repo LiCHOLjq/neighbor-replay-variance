@@ -1,0 +1,84 @@
+{
+  "seed": 20261123,
+  "draws": 256,
+  "max_nodes_per_stratum": 150,
+  "fanouts": [
+    2,
+    4,
+    8
+  ],
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+  "tests": {
+    "labeled_small_cases": 172,
+    "strict_priority_gaps": 39,
+    "max_union_size": 6,
+    "checks": "exact rational sample marginals and overlap attainment; permutation enumeration vs priority DP"
+  },
+  "datasets": {
+    "email-Eu-core-temporal.txt.gz": {
+      "rows": 332334,
+      "self_loops_removed": 0,
+      "undirected": false,
+      "temporal": true,
+      "median_timestamp": 23719190.0,
+      "old_arcs": 16622,
+      "new_arcs": 17753,
+      "sha256": "f6cc93249978e59d1aba111b55ea10ec553917419a3be1210012b5db3580efa6"
+    },
+    "CollegeMsg.txt.gz": {
+      "rows": 59835,
+      "self_loops_removed": 0,
+      "undirected": false,
+      "temporal": true,
+      "median_timestamp": 1085119730.0,
+      "old_arcs": 10544,
+      "new_arcs": 11053,
+      "sha256": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa"
+    },
+    "sx-mathoverflow-a2q.txt.gz": {
+      "rows": 107581,
+      "self_loops_removed": 3443,
+      "undirected": false,
+      "temporal": true,
+      "median_timestamp": 1331381837.5,
+      "old_arcs": 44560,
+      "new_arcs": 45824,
+      "sha256": "1e160dcd3e685f7467f4869451899bae0299016080ae994895a900b57812ca78"
+    },
+    "email-Eu-core.txt.gz": {
+      "rows": 25571,
+      "self_loops_removed": 642,
+      "undirected": false,
+      "temporal": false,
+      "old_arcs": 19951,
+      "new_arcs": 20091,
+      "sha256": "4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f"
+    },
+    "ca-GrQc.txt.gz": {
+      "rows": 28980,
+      "self_loops_removed": 12,
+      "undirected": true,
+      "temporal": false,
+      "old_arcs": 23176,
+      "new_arcs": 23460,
+      "sha256": "a254442cdf5d684712578b630c2e0d7543518ab154ef2341cabb607572ce7230"
+    },
+    "wiki-Vote.txt.gz": {
+      "rows": 103689,
+      "self_loops_removed": 0,
+      "undirected": false,
+      "temporal": false,
+      "old_arcs": 82970,
+      "new_arcs": 82847,
+      "sha256": "7d3e53626e14b8b09fb3b396bece9d481ad606bd64ceab066349ff57d4ada7fc"
+    }
+  },
+  "missing_datasets": [],
+  "selection": "All eligible anchors, capped uniformly without replacement within dataset/variant/fanout/stratum.",
+  "timing": "Batched wall time per draw, including cached CDF first use; explicit buffer implementation; excludes graph loading, partition preparation, feature aggregation.",
+  "bootstrap": "Resample selected anchors within each nonempty regime; 500 replicates; mean of paired node-level values; descriptive, ignores graph dependence.",
+  "elapsed_seconds": 8.019558881998819
+}

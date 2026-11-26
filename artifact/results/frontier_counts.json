@@ -1,0 +1,38 @@
+{
+  "seed": 1729,
+  "k": 2,
+  "max_support": 36,
+  "max_nodes": 35,
+  "rho": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection": {
+    "CollegeMsg.txt.gz": {
+      "eligible": 40,
+      "sampled": 35,
+      "large_support": 323,
+      "no_common_batch": 132,
+      "low_degree": 118
+    },
+    "email-Eu-core-temporal.txt.gz": {
+      "eligible": 68,
+      "sampled": 35,
+      "large_support": 513,
+      "no_common_batch": 29,
+      "low_degree": 42,
+      "identical_neighborhood": 3
+    },
+    "sx-mathoverflow-a2q.txt.gz": {
+      "eligible": 1,
+      "sampled": 1,
+      "large_support": 720,
+      "low_degree": 524,
+      "no_common_batch": 326
+    }
+  },
+  "output_rows": 355
+}

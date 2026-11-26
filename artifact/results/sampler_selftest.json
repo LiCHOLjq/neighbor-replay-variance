@@ -1,0 +1,1 @@
+{"labeled_small_cases": 172, "strict_priority_gaps": 39, "max_union_size": 6, "checks": "exact rational sample marginals and overlap attainment; permutation enumeration vs priority DP"}

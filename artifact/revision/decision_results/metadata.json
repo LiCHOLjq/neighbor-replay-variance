@@ -1,0 +1,45 @@
+{
+  "protocol": "Classify the direction of an old-to-new neighborhood mean change from one batch pair.\n\nFixed operating rule, before inspecting task outcomes: k=2, frozen first-window\nfloor(log2(1+outdegree)), one sample, three labels given by the mathematical sign.\nZero is an ordinary class. All changed anchors with at most 36 batches on each\nside are included. The replay-floor comparison uses the common-batch subgroup.\nOptimize variance only, then a fixed random secondary cost independent of labels\nand scores. Final scoring integrates over the entire labeled batch-pair law.\n",
+  "seed": 20261124,
+  "fanout": 2,
+  "max_batches_per_side": 36,
+  "tie_break": "Minimize fixed PCG64 random costs on the minimum second-moment face with sorted batch tuples. Solver highs-ds; tolerance 1e-9.",
+  "counts": {
+    "CollegeMsg.txt.gz": {
+      "degree_eligible": 495,
+      "changed": 495,
+      "changed_replayable": 245,
+      "large_support_excluded": 323,
+      "evaluated": 172,
+      "evaluated_replayable": 40,
+      "median_timestamp": 1085119730.0,
+      "sha256": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa"
+    },
+    "email-Eu-core-temporal.txt.gz": {
+      "degree_eligible": 613,
+      "changed": 610,
+      "changed_replayable": 576,
+      "large_support_excluded": 513,
+      "evaluated": 97,
+      "evaluated_replayable": 68,
+      "identical_excluded": 3,
+      "median_timestamp": 23719190.0,
+      "sha256": "f6cc93249978e59d1aba111b55ea10ec553917419a3be1210012b5db3580efa6"
+    },
+    "sx-mathoverflow-a2q.txt.gz": {
+      "degree_eligible": 1047,
+      "changed": 1047,
+      "changed_replayable": 221,
+      "large_support_excluded": 720,
+      "evaluated": 327,
+      "evaluated_replayable": 1,
+      "median_timestamp": 1331381837.5,
+      "sha256": "1e160dcd3e685f7467f4869451899bae0299016080ae994895a900b57812ca78"
+    }
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+  "scoring": "Finite-law integration, one paired draw per decision; no Monte Carlo."
+}

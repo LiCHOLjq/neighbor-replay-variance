@@ -1,0 +1,120 @@
+{
+  "design": "Replay audits over nested, equal-elapsed-time windows on three observed logs.\n\nThe first fifth of elapsed time supplies the fixed capped-degree feature for\nall subsequent transitions. The remaining four fifths are split into 4 and\n8 nested windows. Integer cut points never divide equal timestamps. All\ndenominators are finite workload counts. Repeated observations can share IDs.",
+  "k": [
+    2,
+    4,
+    8
+  ],
+  "intermediate_replay_fractions_at_k2": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "endpoint_counts_exact": true,
+  "interior_solver": "HiGHS, frozen-score grouped transport",
+  "window_convention": "integer seconds, [left,right), tmax+1 ends observation",
+  "files": {
+    "cases": 20557,
+    "transitions": 90,
+    "matched_boundaries": 27,
+    "persistent_panel": 63
+  },
+  "data": {
+    "CollegeMsg.txt.gz": {
+      "start": 1082040961,
+      "end_exclusive": 1098777143,
+      "fine_bounds": [
+        1085388198,
+        1087061816,
+        1088735434,
+        1090409052,
+        1092082671,
+        1093756289,
+        1095429907,
+        1097103525,
+        1098777143
+      ],
+      "nonloop_events": 59835,
+      "calibration_events": 33518,
+      "calibration_sources": 951,
+      "analysis_targets": 1423,
+      "zero_score_targets": 670,
+      "fine_event_counts": [
+        14964,
+        2279,
+        2430,
+        1679,
+        1763,
+        1407,
+        1246,
+        549
+      ],
+      "removed_self_events": 0,
+      "source_file_sha256": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa"
+    },
+    "email-Eu-core-temporal.txt.gz": {
+      "start": 0,
+      "end_exclusive": 69459255,
+      "fine_bounds": [
+        13891851,
+        20837777,
+        27783702,
+        34729628,
+        41675553,
+        48621479,
+        55567404,
+        62513330,
+        69459255
+      ],
+      "nonloop_events": 332334,
+      "calibration_events": 89932,
+      "calibration_sources": 674,
+      "analysis_targets": 926,
+      "zero_score_targets": 270,
+      "fine_event_counts": [
+        56982,
+        38269,
+        58040,
+        48343,
+        38344,
+        0,
+        0,
+        2424
+      ],
+      "removed_self_events": 0,
+      "source_file_sha256": "f6cc93249978e59d1aba111b55ea10ec553917419a3be1210012b5db3580efa6"
+    },
+    "sx-mathoverflow-a2q.txt.gz": {
+      "start": 1254192988,
+      "end_exclusive": 1457261622,
+      "fine_bounds": [
+        1294806715,
+        1315113579,
+        1335420442,
+        1355727305,
+        1376034169,
+        1396341032,
+        1416647896,
+        1436954759,
+        1457261622
+      ],
+      "nonloop_events": 104138,
+      "calibration_events": 31748,
+      "calibration_sources": 3180,
+      "analysis_targets": 14213,
+      "zero_score_targets": 12924,
+      "fine_event_counts": [
+        12376,
+        10100,
+        9799,
+        9709,
+        8368,
+        7683,
+        7150,
+        7205
+      ],
+      "removed_self_events": 3443,
+      "source_file_sha256": "1e160dcd3e685f7467f4869451899bae0299016080ae994895a900b57812ca78"
+    }
+  }
+}

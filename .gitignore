@@ -1,0 +1,8 @@
+artifact/inputs/
+artifact/rerun.*/
+rerun.*/
+figures/*.pdf
+artifact/results/figure.png
+__pycache__/
+*.py[cod]
+.venv/

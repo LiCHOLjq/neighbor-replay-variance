@@ -1,0 +1,377 @@
+{
+  "data": {
+    "CollegeMsg.txt.gz": {
+      "eligible_nodes": 495,
+      "median_time": 1085119730.0,
+      "input_sha256": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa"
+    },
+    "email-Eu-core-temporal.txt.gz": {
+      "eligible_nodes": 613,
+      "median_time": 23719190.0,
+      "input_sha256": "f6cc93249978e59d1aba111b55ea10ec553917419a3be1210012b5db3580efa6"
+    },
+    "sx-mathoverflow-a2q.txt.gz": {
+      "eligible_nodes": 1047,
+      "median_time": 1331381837.5,
+      "input_sha256": "1e160dcd3e685f7467f4869451899bae0299016080ae994895a900b57812ca78"
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "cpu_model": "Intel(R) Xeon(R) w9-3475X",
+    "cpu_count": 72,
+    "sched_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "cgroup_cpu_quota": {}
+  },
+  "seed": 1729,
+  "blocks": 5,
+  "workers": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "order": [
+    [
+      1,
+      2,
+      4,
+      8
+    ],
+    [
+      1,
+      8,
+      2,
+      4
+    ],
+    [
+      4,
+      1,
+      8,
+      2
+    ],
+    [
+      1,
+      4,
+      2,
+      8
+    ],
+    [
+      8,
+      2,
+      4,
+      1
+    ]
+  ],
+  "fanouts": [
+    2,
+    4,
+    8
+  ],
+  "encodings": [
+    "log2_floor",
+    "cap31"
+  ],
+  "integer_fields_hashed": [
+    "support_old",
+    "support_new",
+    "common_batches",
+    "old_scores",
+    "new_scores",
+    "common_id_scores",
+    "mass_den",
+    "max_copy_num",
+    "free_copy_num",
+    "min_var_num",
+    "endpoint_var_num",
+    "var_den"
+  ],
+  "reference_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+  "reference_rows": 9774,
+  "reference_file_sha256": "9e5be8ce8a75c53549fa1def18d3eb61bbc8cdba4780674544ac4ed9b39c4d15",
+  "shards": 128,
+  "pool_chunksize": 1,
+  "method": "Process count 1 uses the same compile_shard function serially. Other counts fork after graph preparation. Each run creates and joins its own pool. 128 hash-partitioned anchor shards are fixed across all runs; chunk size one. No explicit CPU pinning. No warmup. Timed region includes all integer histograms, endpoint compilation, serialization for digests, worker startup/teardown, IPC and reference digest comparison. Graph I/O, snapshot assembly, frozen feature encoding, work partitioning and reference CSV ingestion occur outside timing. Sampling, training and inference are outside the benchmark.",
+  "runs": [
+    {
+      "block": 1,
+      "position": 1,
+      "workers": 1,
+      "seconds": 2.0171841800001857,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.0
+    },
+    {
+      "block": 1,
+      "position": 2,
+      "workers": 2,
+      "seconds": 1.3948675699975865,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.4461474504018155
+    },
+    {
+      "block": 1,
+      "position": 3,
+      "workers": 4,
+      "seconds": 0.7123581529995135,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 2.8316994358897487
+    },
+    {
+      "block": 1,
+      "position": 4,
+      "workers": 8,
+      "seconds": 0.36533569899984286,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 5.5214537903700815
+    },
+    {
+      "block": 2,
+      "position": 1,
+      "workers": 1,
+      "seconds": 1.9948391769976297,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.0
+    },
+    {
+      "block": 2,
+      "position": 2,
+      "workers": 8,
+      "seconds": 0.40779616700092447,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 4.891755583845661
+    },
+    {
+      "block": 2,
+      "position": 3,
+      "workers": 2,
+      "seconds": 1.1065296970009513,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.8027886485146134
+    },
+    {
+      "block": 2,
+      "position": 4,
+      "workers": 4,
+      "seconds": 0.6131290459998127,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 3.2535388594169445
+    },
+    {
+      "block": 3,
+      "position": 1,
+      "workers": 4,
+      "seconds": 0.600625057999423,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 3.373364384345108
+    },
+    {
+      "block": 3,
+      "position": 2,
+      "workers": 1,
+      "seconds": 2.0261271790004685,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.0
+    },
+    {
+      "block": 3,
+      "position": 3,
+      "workers": 8,
+      "seconds": 0.4000486559998535,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 5.064701877166687
+    },
+    {
+      "block": 3,
+      "position": 4,
+      "workers": 2,
+      "seconds": 1.1246172989995102,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.8016148078132586
+    },
+    {
+      "block": 4,
+      "position": 1,
+      "workers": 1,
+      "seconds": 2.009681465999165,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.0
+    },
+    {
+      "block": 4,
+      "position": 2,
+      "workers": 4,
+      "seconds": 0.6061213239991048,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 3.315642242611701
+    },
+    {
+      "block": 4,
+      "position": 3,
+      "workers": 2,
+      "seconds": 1.132708322002145,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.774226803990374
+    },
+    {
+      "block": 4,
+      "position": 4,
+      "workers": 8,
+      "seconds": 0.3280669850028062,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 6.1258266081909305
+    },
+    {
+      "block": 5,
+      "position": 1,
+      "workers": 8,
+      "seconds": 0.3675677020000876,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 5.453601366749095
+    },
+    {
+      "block": 5,
+      "position": 2,
+      "workers": 2,
+      "seconds": 1.1178832879995753,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.7931815812253769
+    },
+    {
+      "block": 5,
+      "position": 3,
+      "workers": 4,
+      "seconds": 0.5738484829998924,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 3.493200350589543
+    },
+    {
+      "block": 5,
+      "position": 4,
+      "workers": 1,
+      "seconds": 2.004567722000502,
+      "endpoints": 9774,
+      "endpoint_digest": "ad95f4b60f3ab65fe78e127cc2948d3e2f33e092515dd2d8cf1fa6622d213682",
+      "paired_speedup": 1.0
+    }
+  ],
+  "summary": {
+    "1": {
+      "median_sec": 2.009681465999165,
+      "median_paired_speedup": 1.0,
+      "min_paired_speedup": 1.0,
+      "max_paired_speedup": 1.0
+    },
+    "2": {
+      "median_sec": 1.1246172989995102,
+      "median_paired_speedup": 1.7931815812253769,
+      "min_paired_speedup": 1.4461474504018155,
+      "max_paired_speedup": 1.8027886485146134
+    },
+    "4": {
+      "median_sec": 0.6061213239991048,
+      "median_paired_speedup": 3.315642242611701,
+      "min_paired_speedup": 2.8316994358897487,
+      "max_paired_speedup": 3.493200350589543
+    },
+    "8": {
+      "median_sec": 0.3675677020000876,
+      "median_paired_speedup": 5.453601366749095,
+      "min_paired_speedup": 4.891755583845661,
+      "max_paired_speedup": 6.1258266081909305
+    }
+  }
+}
