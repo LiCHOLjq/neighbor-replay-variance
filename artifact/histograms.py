@@ -10,6 +10,7 @@ import math
 import platform
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 from time import perf_counter
 
@@ -70,8 +71,8 @@ def integer_transport(left, right, caps):
 def endpoints(ha, hb, hc, k):
     na, nb = sum(ha.values()), sum(hb.values())
     den = na * nb
-    a = {x: n * nb for x, n in ha.items()}
-    b = {x: n * na for x, n in hb.items()}
+    a = {x: ha[x] * nb for x in sorted(ha)}
+    b = {x: hb[x] * na for x in sorted(hb)}
     caps = {x: n * min(na, nb) for x, n in hc.items()}
     delta = sum(x * n for x, n in b.items()) - sum(x * n for x, n in a.items())
     low_cost, free = integer_transport(a, b, caps)
@@ -94,6 +95,18 @@ def endpoints(ha, hb, hc, k):
                 endpoint_var=hi_var_num / (den**2 * k**2))
 
 
+class _GroupedProblem(tuple):
+    """Keep the seven LP fields indexable and retain the exact input histograms."""
+
+    def __new__(cls, fields, histograms, full_eq, marginals):
+        obj = super().__new__(cls, fields)
+        obj.histograms = histograms
+        obj.full_eq = full_eq
+        obj.marginals = marginals
+        obj.endpoints = endpoints(*histograms)
+        return obj
+
+
 def grouped_problem(ha, hb, hc, k):
     """Separate ID-carrying parallel arcs on diagonal score pairs, with exact capacities."""
     xs, ys = sorted(ha), sorted(hb)
@@ -108,30 +121,83 @@ def grouped_problem(ha, hb, hc, k):
     i = np.r_[np.repeat(np.arange(m), n), np.array([ix[z] for z in scores], dtype=int)]
     j = np.r_[np.tile(np.arange(n), m), np.array([iy[z] for z in scores], dtype=int)]
     ids = np.arange(len(i))
-    eq = coo_matrix((np.ones(len(ids)*2), (np.r_[i, m+j], np.tile(ids, 2))),
-                    shape=(m+n, len(ids))).tocsr()[:-1]
+    full_eq = coo_matrix((np.ones(len(ids)*2), (np.r_[i, m+j], np.tile(ids, 2))),
+                         shape=(m+n, len(ids))).tocsr()
+    marginals = np.r_[old_mass, new_mass]
+    # Recovering a tiny omitted bin by subtracting from one loses relative accuracy.
+    keep = np.arange(m+n) != m + new_mass.argmax()
     cost = ((np.array(ys)[j] - np.array(xs)[i]) / k - delta) ** 2
     cap = np.array([hc[z] / max(na, nb) for z in scores])
     limits = np.column_stack([np.zeros(len(i)), np.r_[np.full(m*n, np.inf), cap]])
     identity = np.r_[np.zeros(m*n), np.ones(len(scores))]
     diagonal_offsets = np.array([ix[z]*n+iy[z] for z in scores], dtype=int)
-    return (cost, eq, np.r_[old_mass, new_mass][:-1], csr_matrix(-identity[None, :]),
-            limits, cap, diagonal_offsets)
+    fields = (cost, full_eq[keep], marginals[keep], csr_matrix(-identity[None, :]),
+              limits, cap, diagonal_offsets)
+    return _GroupedProblem(fields, (dict(ha), dict(hb), dict(hc), k), full_eq, marginals)
+
+
+def _single_capacity_variance(problem, target):
+    """Reserve the required mass in the only eligible bin, then optimally couple the residual."""
+    ha, hb, hc, k = problem.histograms
+    e = problem.endpoints
+    s, = hc
+    na, nb = e['support_old'], e['support_new']
+    den = math.lcm(na, nb, target.denominator)
+    left = {x: ha[x] * (den // na) for x in sorted(ha)}
+    right = {x: hb[x] * (den // nb) for x in sorted(hb)}
+    reserve = target.numerator * (den // target.denominator)
+    left[s] -= reserve
+    right[s] -= reserve
+    remaining_cap = hc[s] * (den // max(na, nb)) - reserve
+    raw_cost, extra = integer_transport(left, right, {s: remaining_cap})
+    displacement = sum(x*n for x, n in right.items()) - sum(x*n for x, n in left.items())
+    return ((raw_cost * den - displacement**2) / (den*k)**2, (reserve+extra)/den)
 
 
 def solve_group(problem, target):
+    """Return (minimum variance, attainable replay), or raise on unresolved LP feasibility."""
+    e = problem.endpoints
+    floor = Fraction(target)
+    ceiling = Fraction(e['max_copy_num'], e['mass_den'])
+    free = Fraction(e['free_copy_num'], e['mass_den'])
+    # Treat the float representation of an exact endpoint as that endpoint.
+    if isinstance(target, (float, np.floating)) and target == float(ceiling):
+        floor = ceiling
+    if not 0 <= floor <= ceiling:
+        raise ValueError('Replay requirement lies outside the feasible interval')
+    if floor <= free or (isinstance(target, (float, np.floating)) and target == float(free)):
+        return e['min_var'], e['free_copy']
+    if floor == ceiling:
+        return e['endpoint_var'], e['max_copy']
+    if e['common_id_scores'] == 1:
+        return _single_capacity_variance(problem, floor)
+
     cost, eq, rhs, copy, bounds, caps, positions = problem
-    fit = linprog(cost, A_eq=eq, b_eq=rhs, A_ub=copy, b_ub=[-target], bounds=bounds,
+    target = float(floor)
+    smallest = min(target, min(problem.marginals), min(caps))
+    # A power of two changes only the exponent of a binary floating-point mass.
+    scale = 2.0 ** min(38, max(0, -math.frexp(smallest)[1] - 4))
+    fit = linprog(cost, A_eq=eq, b_eq=rhs*scale, A_ub=copy, b_ub=[-target*scale], bounds=bounds*scale,
                   method='highs', options={'primal_feasibility_tolerance': 1e-9,
                                            'dual_feasibility_tolerance': 1e-9})
     if not fit.success:
-        raise RuntimeError(fit.message)
+        raise ArithmeticError(f'Numerical replay LP could not resolve the scaled masses: {fit.message}')
+    flow = np.maximum(fit.x / scale, 0)
+    tol = 1e-7
+    if not np.allclose(problem.full_eq @ flow, problem.marginals, rtol=tol, atol=0):
+        raise ArithmeticError('Numerical replay LP failed a relative row or column marginal check')
+    tagged = flow[-len(caps):]
+    if np.any(tagged > caps * (1 + tol)) or sum(tagged) < target * (1 - tol):
+        raise ArithmeticError('Numerical replay LP failed a relative identity capacity or floor check')
     # Some untagged equal-score flow can also be assigned to identical batches.
-    all_diag = fit.x[positions] + fit.x[len(cost)-len(caps):]
+    all_diag = flow[positions] + tagged
     actual = np.minimum(caps, all_diag).sum()
-    if actual < target - 1e-8:
-        raise ArithmeticError('Insufficient diagonal probability')
-    return float(fit.fun), float(actual)
+    variance = float(cost @ flow)
+    if actual < target * (1 - tol):
+        raise ArithmeticError('Numerical replay LP failed the achieved replay requirement')
+    if variance < e['min_var'] * (1 - tol) or variance > e['endpoint_var'] * (1 + tol):
+        raise ArithmeticError('Numerical replay LP objective is outside its exact endpoint bounds')
+    return variance, float(actual)
 
 
 def get_hist(a, b, feature, sizes):

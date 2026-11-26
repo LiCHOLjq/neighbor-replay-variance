@@ -1,0 +1,15 @@
+{
+  "exact_endpoint_records_compared": 9774,
+  "all_integer_endpoint_fields_identical": true,
+  "temporal_records_compared": 20557,
+  "maximum_temporal_variance_change": 6.394884621840902e-14,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "code_sha256": {
+    "histograms.py": "41955a2c0d5c6f384dcb74842b4d6d598237efcfb2fad6029fbef094b9f406b0",
+    "revision/numerical_validation.py": "2a498921a02e41358b78cf7acd7c943d3093e7326fe9b4f0eecac88018745663"
+  }
+}

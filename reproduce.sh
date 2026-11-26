@@ -20,4 +20,7 @@ python parallel_audit.py --data "${logs[@]}" --reference results/hist/endpoints.
 python revision/change_decision.py --self-test
 python revision/change_decision.py --data-dir inputs --out-dir "$out/decision_results"
 python revision/temporal_windows.py --data-dir inputs --out-dir "$out/temporal_results"
+python revision/endpoint_decision.py --data-dir inputs --reference revision/decision_results/per_anchor.csv --out-dir "$out/endpoint_results"
+python revision/temporal_paired.py --cases "$out/temporal_results/cases.csv" --out "$out/temporal_results/paired_first_email.json"
+python revision/numerical_validation.py --data-dir inputs --results-dir results/hist --out "$out/numerical_results/checks.json"
 printf 'Completed run in %s\n' "$out"

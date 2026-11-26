@@ -1,0 +1,26 @@
+{
+  "fanout": 2,
+  "feature": "frozen floor(log2(1 + old outdegree))",
+  "mass_unit": "1 / (old_batches * new_batches)",
+  "label": "sign(full new mean - full old mean), neutral is a class",
+  "endpoint_rule": "Ordered transport; at the ceiling reserve all common labeled-batch capacities, then apply ordered transport to the residual marginals.",
+  "primary_population": "all changed, degree-eligible, replayable vertices",
+  "source_sha256": {
+    "CollegeMsg.txt.gz": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa",
+    "email-Eu-core-temporal.txt.gz": "f6cc93249978e59d1aba111b55ea10ec553917419a3be1210012b5db3580efa6",
+    "sx-mathoverflow-a2q.txt.gz": "1e160dcd3e685f7467f4869451899bae0299016080ae994895a900b57812ca78"
+  },
+  "reference_sha256": "2a6bfbd3bcbe36d6ae2aeeb3233fa2fd52b792cd86505723be3d2e8513ea5b2f",
+  "bounded_lp_audit": {
+    "original_vertices": 596,
+    "endpoint_rows": 1192,
+    "max_abs_error": {
+      "accuracy": 8.326672684688674e-15,
+      "predict_decrease": 8.326672684688674e-15,
+      "predict_neutral": 5.051514762044462e-15,
+      "predict_increase": 8.326672684688674e-15,
+      "pmax": 0.0,
+      "variance": 1.1324274851176597e-14
+    }
+  }
+}

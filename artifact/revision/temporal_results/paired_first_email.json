@@ -1,0 +1,38 @@
+{
+  "dataset": "email-Eu-core-temporal.txt.gz",
+  "fanout": 2,
+  "coarse_windows": 4,
+  "coarse_transition": 1,
+  "fine_windows": 8,
+  "fine_transition": 2,
+  "boundary": 27783702,
+  "coarse_eligible_sources": 585,
+  "matched_sources": 525,
+  "difference": "coarse minus fine on identical vertex IDs",
+  "changes": {
+    "ceiling": {
+      "mean_percentage_points": 2.6750371633992165,
+      "median_percentage_points": 2.8163992869875223,
+      "exact_mean_percentage_points": "8172917536447687533283317835472755046283159/3055253829095300743197398578978291361339759",
+      "exact_median_percentage_points": "1580/561"
+    },
+    "free": {
+      "mean_percentage_points": -1.5420040198404539,
+      "median_percentage_points": 0.2589077589077589,
+      "exact_mean_percentage_points": "-3458307950619026737447610135854860261805835276582831/2242736015031171169105149531231938491451636453643000",
+      "exact_median_percentage_points": "1555/6006"
+    }
+  },
+  "joint_directions": {
+    "down_ceiling_down_free": 125,
+    "down_ceiling_same_free": 3,
+    "down_ceiling_up_free": 38,
+    "same_ceiling_down_free": 2,
+    "same_ceiling_same_free": 24,
+    "up_ceiling_down_free": 75,
+    "up_ceiling_same_free": 21,
+    "up_ceiling_up_free": 237
+  },
+  "rising_ceiling_and_falling_free": 75,
+  "cases_sha256": "cea018f7bc56bf138bc28b1ee8ff1203bd5defce866ddebf267b47432c8247eb"
+}
