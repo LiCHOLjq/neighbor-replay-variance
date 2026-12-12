@@ -1,0 +1,80 @@
+{
+  "environment": {
+    "python": "3.11.14",
+    "numpy": "2.4.0",
+    "scipy": "1.17.1"
+  },
+  "census": {
+    "rows": 9774,
+    "exact_fields": [
+      "mass_den",
+      "max_copy_num",
+      "free_copy_num",
+      "min_var_num",
+      "endpoint_var_num",
+      "var_den",
+      "support_old",
+      "support_new",
+      "common_batches",
+      "old_scores",
+      "new_scores",
+      "common_id_scores"
+    ],
+    "max_abs_discrepancy": {}
+  },
+  "batch": {
+    "rows": 710,
+    "exact_fields": [
+      "group_variables",
+      "batch_variables"
+    ],
+    "max_abs_discrepancy": {
+      "grouped_vs_archived_batch": 3.197442310920451e-14,
+      "grouped_vs_fresh_batch": 2.842170943040401e-14,
+      "fresh_vs_archived_batch": 7.105427357601002e-15
+    }
+  },
+  "large": {
+    "rows": 180,
+    "exact_fields": [
+      "group_variables",
+      "batch_variables"
+    ],
+    "max_abs_discrepancy": {
+      "grouped_vs_archived_grouped": 1.4210854715202004e-14
+    }
+  },
+  "directions": {
+    "rows": 4304,
+    "exact_fields": [
+      "truth",
+      "mass_den",
+      "pmax_num",
+      "correct_num",
+      "predict_decrease_num",
+      "predict_neutral_num",
+      "predict_increase_num",
+      "variance_num",
+      "variance_den"
+    ],
+    "max_abs_discrepancy": {}
+  },
+  "windows": {
+    "rows": 20557,
+    "exact_fields": [
+      "mass_den",
+      "max_copy_num",
+      "free_copy_num",
+      "min_var_num",
+      "endpoint_var_num",
+      "var_den"
+    ],
+    "max_abs_discrepancy": {
+      "min_var": 0.0,
+      "endpoint_var": 0.0,
+      "var_q1": 5.3290705182007514e-14,
+      "var_q2": 5.684341886080802e-14,
+      "var_q3": 6.394884621840902e-14
+    }
+  }
+}

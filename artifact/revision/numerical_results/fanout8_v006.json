@@ -1,0 +1,83 @@
+{
+  "python": "3.11.14",
+  "numpy": "2.4.0",
+  "scipy": "1.17.1",
+  "fanout": 8,
+  "fractions": [
+    "1/4",
+    "1/2",
+    "3/4"
+  ],
+  "grid_points": 2802,
+  "branches": {
+    "lp": 2240,
+    "single": 195,
+    "free": 367
+  },
+  "checks": [
+    {
+      "dataset": "CollegeMsg.txt.gz",
+      "encoding": "log2_floor",
+      "vertices": 35,
+      "branches": {
+        "lp": 86,
+        "single": 15,
+        "free": 4
+      }
+    },
+    {
+      "dataset": "CollegeMsg.txt.gz",
+      "encoding": "cap31",
+      "vertices": 35,
+      "branches": {
+        "lp": 90,
+        "single": 15
+      }
+    },
+    {
+      "dataset": "email-Eu-core-temporal.txt.gz",
+      "encoding": "log2_floor",
+      "vertices": 381,
+      "branches": {
+        "lp": 778,
+        "single": 69,
+        "free": 296
+      }
+    },
+    {
+      "dataset": "email-Eu-core-temporal.txt.gz",
+      "encoding": "cap31",
+      "vertices": 381,
+      "branches": {
+        "lp": 998,
+        "single": 78,
+        "free": 67
+      }
+    },
+    {
+      "dataset": "sx-mathoverflow-a2q.txt.gz",
+      "encoding": "log2_floor",
+      "vertices": 51,
+      "branches": {
+        "lp": 144,
+        "single": 9
+      }
+    },
+    {
+      "dataset": "sx-mathoverflow-a2q.txt.gz",
+      "encoding": "cap31",
+      "vertices": 51,
+      "branches": {
+        "lp": 144,
+        "single": 9
+      }
+    }
+  ],
+  "independent_interior_oracle": false,
+  "tests": [
+    "exact endpoint fields",
+    "solver feasibility",
+    "attainable replay range",
+    "grid monotonicity and convexity within tolerance"
+  ]
+}

@@ -7,10 +7,12 @@ import hashlib
 import itertools
 import json
 import math
+import operator
 import platform
 import sys
 from collections import Counter
 from fractions import Fraction
+from numbers import Rational
 from pathlib import Path
 from time import perf_counter
 
@@ -24,15 +26,50 @@ from frontier import frontier
 
 GRID = [0, .25, .5, .75, 1]
 ENCODINGS = ('log2_floor', 'cap31')
+SOLVER_BRANCHES = ('free', 'ceiling', 'single', 'lp')
+
+
+def _integer(value, name):
+    """Convert integer scalars before any arithmetic, without truncating floats."""
+    try:
+        return operator.index(value)
+    except TypeError:
+        raise TypeError(f'{name} must be an integer, got {type(value).__name__}') from None
+
+
+def _integer_histogram(hist):
+    counts = {}
+    for score, count in hist.items():
+        score = _integer(score, 'Histogram score')
+        count = _integer(count, 'Histogram count')
+        if count < 0:
+            raise ValueError('Histogram counts must be nonnegative')
+        if count:
+            counts[score] = count
+    return counts
+
+
+def _integer_inputs(ha, hb, hc, k):
+    k = _integer(k, 'Fanout')
+    ha, hb, hc = map(_integer_histogram, (ha, hb, hc))
+    if k <= 0 or not ha or not hb:
+        raise ValueError('Positive fanout and two nonempty marginal histograms required')
+    if any(count > min(ha.get(x, 0), hb.get(x, 0)) for x, count in hc.items()):
+        raise ValueError('Common batch count exceeds a marginal count')
+    return ha, hb, hc, k
 
 
 def all_histograms(neighbors, feature, sizes):
     """Coefficient of t^k z^s in product_v (1 + t*z^f(v)); Python integers."""
+    sizes = tuple(_integer(k, 'Fanout') for k in sizes)
+    if any(k < 0 for k in sizes):
+        raise ValueError('Histogram degrees must be nonnegative')
     max_k = min(max(sizes), len(neighbors))
     levels = [Counter() for _ in range(max_k + 1)]
     levels[0][0] = 1
     used = 0
-    for value, multiplicity in sorted(Counter(feature[v] for v in neighbors).items()):
+    values = Counter(_integer(feature[v], 'Feature value') for v in neighbors)
+    for value, multiplicity in sorted(values.items()):
         choices = [math.comb(multiplicity, m) for m in range(min(max_k, multiplicity) + 1)]
         for degree in range(min(max_k, used + multiplicity), 0, -1):
             current = levels[degree]
@@ -47,6 +84,12 @@ def all_histograms(neighbors, feature, sizes):
 
 def integer_transport(left, right, caps):
     """Squared displacement and permissible identical flow, both in integer mass units."""
+    left, right, caps = map(_integer_histogram, (left, right, caps))
+    return _ordered_transport(dict(sorted(left.items())), dict(sorted(right.items())), caps)
+
+
+def _ordered_transport(left, right, caps):
+    """Internal sweep on ascending Python-integer score bins."""
     a = iter((v, p) for v, p in left.items() if p > 0)
     b = iter((v, p) for v, p in right.items() if p > 0)
     x, m = next(a, (0, 0))
@@ -69,16 +112,22 @@ def integer_transport(left, right, caps):
 
 
 def endpoints(ha, hb, hc, k):
+    record, _ = _endpoint_data(*_integer_inputs(ha, hb, hc, k))
+    return record
+
+
+def _endpoint_data(ha, hb, hc, k):
+    """Return the public record and the exact mean-shift numerator for the LP."""
     na, nb = sum(ha.values()), sum(hb.values())
     den = na * nb
     a = {x: ha[x] * nb for x in sorted(ha)}
     b = {x: hb[x] * na for x in sorted(hb)}
     caps = {x: n * min(na, nb) for x, n in hc.items()}
     delta = sum(x * n for x, n in b.items()) - sum(x * n for x, n in a.items())
-    low_cost, free = integer_transport(a, b, caps)
+    low_cost, free = _ordered_transport(a, b, caps)
     # All diagonal flow is fixed at maximum reuse; it has zero uncentered cost.
-    hi_cost, _ = integer_transport({x: n - caps.get(x, 0) for x, n in a.items()},
-                                   {x: n - caps.get(x, 0) for x, n in b.items()}, {})
+    hi_cost, _ = _ordered_transport({x: n - caps.get(x, 0) for x, n in a.items()},
+                                    {x: n - caps.get(x, 0) for x, n in b.items()}, {})
     low_var_num = low_cost * den - delta**2
     hi_var_num = hi_cost * den - delta**2
     vmax = sum(caps.values())
@@ -92,32 +141,33 @@ def endpoints(ha, hb, hc, k):
                 min_var_num=low_var_num, endpoint_var_num=hi_var_num, var_den=den**2 * k**2,
                 delta=delta / (den * k), max_copy=vmax / den, free_copy=free / den,
                 min_var=low_var_num / (den**2 * k**2),
-                endpoint_var=hi_var_num / (den**2 * k**2))
+                endpoint_var=hi_var_num / (den**2 * k**2)), delta
 
 
 class _GroupedProblem(tuple):
     """Keep the seven LP fields indexable and retain the exact input histograms."""
 
-    def __new__(cls, fields, histograms, full_eq, marginals):
+    def __new__(cls, fields, histograms, full_eq, marginals, record):
         obj = super().__new__(cls, fields)
         obj.histograms = histograms
         obj.full_eq = full_eq
         obj.marginals = marginals
-        obj.endpoints = endpoints(*histograms)
+        obj.endpoints = record
         return obj
 
 
 def grouped_problem(ha, hb, hc, k):
     """Separate ID-carrying parallel arcs on diagonal score pairs, with exact capacities."""
+    ha, hb, hc, k = _integer_inputs(ha, hb, hc, k)
+    record, delta_num = _endpoint_data(ha, hb, hc, k)
     xs, ys = sorted(ha), sorted(hb)
     ix = {v: i for i, v in enumerate(xs)}
     iy = {v: i for i, v in enumerate(ys)}
     scores = sorted(hc)
     m, n = len(xs), len(ys)
-    na, nb = sum(ha.values()), sum(hb.values())
+    na, nb = record['support_old'], record['support_new']
     old_mass = np.array([ha[x] / na for x in xs])
     new_mass = np.array([hb[y] / nb for y in ys])
-    delta = (sum(y * hb[y] for y in ys) / nb - sum(x * ha[x] for x in xs) / na) / k
     i = np.r_[np.repeat(np.arange(m), n), np.array([ix[z] for z in scores], dtype=int)]
     j = np.r_[np.tile(np.arange(n), m), np.array([iy[z] for z in scores], dtype=int)]
     ids = np.arange(len(i))
@@ -126,14 +176,22 @@ def grouped_problem(ha, hb, hc, k):
     marginals = np.r_[old_mass, new_mass]
     # Recovering a tiny omitted bin by subtracting from one loses relative accuracy.
     keep = np.arange(m+n) != m + new_mass.argmax()
-    cost = ((np.array(ys)[j] - np.array(xs)[i]) / k - delta) ** 2
+    # Cancel a common shift and center each displacement in Python integers.
+    # Only the resulting ratio is rounded, even for scores outside int64.
+    den = record['mass_den']
+    scale = den * k
+    centered = np.fromiter((((y - x) * den - delta_num) / scale for x in xs for y in ys),
+                           dtype=float, count=m*n)
+    cost = np.square(np.r_[centered, np.full(len(scores), -delta_num / scale)])
+    if not np.isfinite(cost).all():
+        raise OverflowError('Centered score costs exceed floating-point range')
     cap = np.array([hc[z] / max(na, nb) for z in scores])
     limits = np.column_stack([np.zeros(len(i)), np.r_[np.full(m*n, np.inf), cap]])
     identity = np.r_[np.zeros(m*n), np.ones(len(scores))]
     diagonal_offsets = np.array([ix[z]*n+iy[z] for z in scores], dtype=int)
     fields = (cost, full_eq[keep], marginals[keep], csr_matrix(-identity[None, :]),
               limits, cap, diagonal_offsets)
-    return _GroupedProblem(fields, (dict(ha), dict(hb), dict(hc), k), full_eq, marginals)
+    return _GroupedProblem(fields, (ha, hb, hc, k), full_eq, marginals, record)
 
 
 def _single_capacity_variance(problem, target):
@@ -149,15 +207,26 @@ def _single_capacity_variance(problem, target):
     left[s] -= reserve
     right[s] -= reserve
     remaining_cap = hc[s] * (den // max(na, nb)) - reserve
-    raw_cost, extra = integer_transport(left, right, {s: remaining_cap})
+    raw_cost, extra = _ordered_transport(left, right, {s: remaining_cap})
     displacement = sum(x*n for x, n in right.items()) - sum(x*n for x, n in left.items())
     return ((raw_cost * den - displacement**2) / (den*k)**2, (reserve+extra)/den)
 
 
 def solve_group(problem, target):
     """Return (minimum variance, attainable replay), or raise on unresolved LP feasibility."""
+    return solve_group_with_branch(problem, target)[:2]
+
+
+def solve_group_with_branch(problem, target):
+    """Return variance, attainable replay, and the actual branch in dispatch order."""
     e = problem.endpoints
-    floor = Fraction(target)
+    # Fraction can retain NumPy integer components supplied by its caller.
+    if isinstance(target, Rational):
+        floor = Fraction(operator.index(target.numerator), operator.index(target.denominator))
+    elif isinstance(target, np.floating):
+        floor = Fraction(*target.as_integer_ratio())
+    else:
+        floor = Fraction(target)
     ceiling = Fraction(e['max_copy_num'], e['mass_den'])
     free = Fraction(e['free_copy_num'], e['mass_den'])
     # Treat the float representation of an exact endpoint as that endpoint.
@@ -166,11 +235,12 @@ def solve_group(problem, target):
     if not 0 <= floor <= ceiling:
         raise ValueError('Replay requirement lies outside the feasible interval')
     if floor <= free or (isinstance(target, (float, np.floating)) and target == float(free)):
-        return e['min_var'], e['free_copy']
+        return e['min_var'], e['free_copy'], 'free'
     if floor == ceiling:
-        return e['endpoint_var'], e['max_copy']
+        return e['endpoint_var'], e['max_copy'], 'ceiling'
     if e['common_id_scores'] == 1:
-        return _single_capacity_variance(problem, floor)
+        variance, actual = _single_capacity_variance(problem, floor)
+        return variance, actual, 'single'
 
     cost, eq, rhs, copy, bounds, caps, positions = problem
     target = float(floor)
@@ -197,16 +267,18 @@ def solve_group(problem, target):
         raise ArithmeticError('Numerical replay LP failed the achieved replay requirement')
     if variance < e['min_var'] * (1 - tol) or variance > e['endpoint_var'] * (1 + tol):
         raise ArithmeticError('Numerical replay LP objective is outside its exact endpoint bounds')
-    return variance, float(actual)
+    return variance, float(actual), 'lp'
 
 
 def get_hist(a, b, feature, sizes):
+    sizes = tuple(sizes)
     return [all_histograms(s, feature, sizes) for s in (a, b, a & b)]
 
 
-def self_test():
+def self_test(*, include_branches=False):
     rng = np.random.default_rng(19811)
     checks = points = 0
+    branches = dict.fromkeys(SOLVER_BRANCHES, 0)
     for it in range(24):
         a, b = ({int(x) for x in rng.choice(9, size=int(rng.integers(3, 7)), replace=False)}
                 for _ in range(2))
@@ -223,11 +295,15 @@ def self_test():
             direct = frontier(a, b, k, f, GRID, check_free=True)
             assert abs(e['free_copy'] - direct[0]['free_copy']) < 1e-8
             for row in direct:
-                cost, _ = solve_group(group, row['rho'] * e['max_copy'])
+                cost, _, branch = solve_group_with_branch(group, row['rho'] * e['max_copy'])
+                branches[branch] += 1
                 assert abs(cost-row['lp_var']) < 1e-8
                 points += 1
             checks += 1
-    return dict(toy_neighborhoods=checks, checked_grid_values=points)
+    result = dict(toy_neighborhoods=checks, checked_grid_values=points)
+    if include_branches:
+        result['branch_counts'] = branches
+    return result
 
 
 def compare(case, old, new, feature, validate):

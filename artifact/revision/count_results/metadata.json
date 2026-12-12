@@ -1,0 +1,36 @@
+{
+  "fanout": 2,
+  "variant": "temporal_halves",
+  "feature": "min(31, old outdegree), frozen",
+  "population": "All changed vertices with at least k common neighbors.",
+  "replay": "Both policies attain the same per-vertex pmax. Fractions are in lowest terms.",
+  "variance": "Variance of the new sample mean minus the old sample mean.",
+  "aggregation": "Equal weight per vertex. Both means include zeros. Median of 100*(1-endpoint/count) over positive count variances only. Blank reductions denote zero denominators.",
+  "checks": {
+    "archived_integer_endpoints": 1042,
+    "matched_log_bin_vertices": 1042,
+    "covariance_checks": 1042,
+    "covariance_method": "Marginal variances and nested-prefix covariance using joint count tails.",
+    "labeled_batch_pairs_checked_at_vertices": 109,
+    "max_batches_per_side_for_labeled_check": 36,
+    "labeled_method": "Uniform marginal and replay checks plus exact variance from nested batch pairs. Endpoint checked by sorting residual copies of labeled batches."
+  },
+  "exclusions": {
+    "zero_count_variance": 5,
+    "zero_log_bin_mean_change": 5,
+    "intersection": 2
+  },
+  "email_sampler_populations": {
+    "mixed": 576,
+    "replayable": 576,
+    "intersection": 546,
+    "mixed_sample": 150,
+    "sample_replayable": 143,
+    "sample_one_common_neighbor": 7
+  },
+  "source_sha256": {
+    "CollegeMsg.txt.gz": "50ae2d98ed3bad9ddb18dbd495a89e5e10cfb8f7e86932827db29fc41b41f9fa",
+    "email-Eu-core-temporal.txt.gz": "f6cc93249978e59d1aba111b55ea10ec553917419a3be1210012b5db3580efa6",
+    "sx-mathoverflow-a2q.txt.gz": "1e160dcd3e685f7467f4869451899bae0299016080ae994895a900b57812ca78"
+  }
+}

@@ -23,4 +23,8 @@ python revision/temporal_windows.py --data-dir inputs --out-dir "$out/temporal_r
 python revision/endpoint_decision.py --data-dir inputs --reference revision/decision_results/per_anchor.csv --out-dir "$out/endpoint_results"
 python revision/temporal_paired.py --cases "$out/temporal_results/cases.csv" --out "$out/temporal_results/paired_first_email.json"
 python revision/numerical_validation.py --data-dir inputs --results-dir results/hist --out "$out/numerical_results/checks.json"
+python revision/count_comparison.py --data-dir inputs --out-dir "$out/count_results"
+python revision/decision_audit.py --out-dir "$out/audit_results"
+python revision/fanout8_checks.py --data-dir inputs --out "$out/numerical_results/fanout8.json"
+python revision/verify_rerun.py --hist "$out/hist" --endpoints "$out/endpoint_results" --windows "$out/temporal_results" --out "$out/numerical_results/rerun.json"
 printf 'Completed run in %s\n' "$out"

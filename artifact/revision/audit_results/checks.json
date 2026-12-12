@@ -1,0 +1,29 @@
+{
+  "fanout": 2,
+  "tie_checks": {
+    "changed_vertices": 2152,
+    "exact_endpoint_pairs": 2152,
+    "replayable_vertices": 1042,
+    "ceiling_above_free": 816,
+    "ceiling_above_free_and_accuracy_unchanged": 17,
+    "half_ceiling_lp_rows": 596,
+    "half_ceiling_max_abs_tie_error": 3.6637359812630166e-15,
+    "half_ceiling_by_region": {
+      "costly": {
+        "vertices": 38,
+        "max_abs_tie_error": 1.1102230246251565e-15
+      },
+      "positive_free": {
+        "vertices": 71,
+        "max_abs_tie_error": 3.6637359812630166e-15
+      },
+      "zero_ceiling": {
+        "vertices": 487,
+        "max_abs_tie_error": 1.3877787807814457e-15
+      }
+    }
+  },
+  "half_ceiling": "The archived LP floor is half the ceiling. Positive free floors are at or below the free threshold. Costly floors exceed it.",
+  "direction": "Equally weighted vertices. Changes are maximum minus zero in percentage points. Opposite is defined only for nonzero truths.",
+  "transfer": "Each positive fine-window free probability becomes an absolute coarse-window floor. Cases are matched source-boundary pairs. Sources can recur across boundaries."
+}

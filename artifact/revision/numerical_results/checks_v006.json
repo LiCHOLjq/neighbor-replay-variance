@@ -1,0 +1,275 @@
+{
+  "environment": {
+    "python": "3.11.14",
+    "numpy": "2.4.0",
+    "scipy": "1.17.1"
+  },
+  "original_synthetic": {
+    "toy_neighborhoods": 72,
+    "checked_grid_values": 360,
+    "branch_counts": {
+      "free": 330,
+      "ceiling": 11,
+      "single": 10,
+      "lp": 9
+    }
+  },
+  "ordered_histogram_regression": true,
+  "integer_inputs": {
+    "fanout": 8,
+    "neighbors_per_side": 20,
+    "shared_neighbors": 8,
+    "matched_inputs": [
+      "int",
+      "int64 features",
+      "int64 histograms"
+    ],
+    "min_var": 0.003750496149876955,
+    "endpoint_var": 0.0037611633722314836,
+    "int64_fraction": {
+      "target": 5e-10,
+      "variance": 2.999999996e-09,
+      "actual_replay": 5e-10,
+      "branch": "single"
+    },
+    "rejected_noninteger_inputs": [
+      "feature",
+      "endpoints.score",
+      "endpoints.count",
+      "endpoints.fanout",
+      "grouped_problem.score",
+      "grouped_problem.count",
+      "grouped_problem.fanout"
+    ]
+  },
+  "common_shifts": [
+    {
+      "shift": 0,
+      "target": 0.3333333333333333,
+      "variance": 0.6666666666666666,
+      "actual_replay": 0.3333333333333333,
+      "branch": "lp"
+    },
+    {
+      "shift": 9007199254740992,
+      "target": 0.3333333333333333,
+      "variance": 0.6666666666666666,
+      "actual_replay": 0.3333333333333333,
+      "branch": "lp"
+    },
+    {
+      "shift": 9223372036854775806,
+      "target": 0.3333333333333333,
+      "variance": 0.6666666666666666,
+      "actual_replay": 0.3333333333333333,
+      "branch": "lp"
+    },
+    {
+      "shift": -1267650600228229401496703205376,
+      "target": 0.3333333333333333,
+      "variance": 0.6666666666666666,
+      "actual_replay": 0.3333333333333333,
+      "branch": "lp"
+    }
+  ],
+  "small_floor_cases": [
+    {
+      "case": "one shared score, fanout one",
+      "quarter": 1,
+      "target": 2.5e-10,
+      "branch": "single",
+      "actual_replay": 2.5e-10,
+      "variance": 2.499999996e-09,
+      "oracle_variance": 2.499999996e-09
+    },
+    {
+      "case": "one shared score, fanout one",
+      "quarter": 2,
+      "target": 5e-10,
+      "branch": "single",
+      "actual_replay": 5e-10,
+      "variance": 2.999999996e-09,
+      "oracle_variance": 2.999999996e-09
+    },
+    {
+      "case": "one shared score, fanout one",
+      "quarter": 3,
+      "target": 7.5e-10,
+      "branch": "single",
+      "actual_replay": 7.5e-10,
+      "variance": 3.499999996e-09,
+      "oracle_variance": 3.499999996e-09
+    },
+    {
+      "case": "50 neighbors, fanout eight",
+      "quarter": 1,
+      "target": 4.6565457575934524e-10,
+      "branch": "single",
+      "actual_replay": 4.6565457575934524e-10,
+      "variance": 0.005003865336352079,
+      "oracle_variance": 0.005003865336352079
+    },
+    {
+      "case": "50 neighbors, fanout eight",
+      "quarter": 2,
+      "target": 9.313091515186905e-10,
+      "branch": "single",
+      "actual_replay": 9.313091515186905e-10,
+      "variance": 0.005003866224006114,
+      "oracle_variance": 0.005003866224006114
+    },
+    {
+      "case": "50 neighbors, fanout eight",
+      "quarter": 3,
+      "target": 1.3969637272780358e-09,
+      "branch": "single",
+      "actual_replay": 1.3969637272780358e-09,
+      "variance": 0.0050038671116601485,
+      "oracle_variance": 0.0050038671116601485
+    },
+    {
+      "case": "55 neighbors, fanout eight",
+      "quarter": 1,
+      "target": 2.0532761931208103e-10,
+      "branch": "single",
+      "actual_replay": 2.0532761931208103e-10,
+      "variance": 0.004230340431452201,
+      "oracle_variance": 0.004230340431452201
+    },
+    {
+      "case": "55 neighbors, fanout eight",
+      "quarter": 2,
+      "target": 4.1065523862416207e-10,
+      "branch": "single",
+      "actual_replay": 4.1065523862416207e-10,
+      "variance": 0.004230340822857975,
+      "oracle_variance": 0.004230340822857975
+    },
+    {
+      "case": "55 neighbors, fanout eight",
+      "quarter": 3,
+      "target": 6.159828579362431e-10,
+      "branch": "single",
+      "actual_replay": 6.159828579362431e-10,
+      "variance": 0.004230341214263749,
+      "oracle_variance": 0.004230341214263749
+    },
+    {
+      "case": "two symmetric shared scores",
+      "quarter": 1,
+      "target": 5e-10,
+      "branch": "lp",
+      "actual_replay": 5e-10,
+      "variance": 1.1999999964e-08,
+      "oracle_variance": 1.1999999964e-08
+    },
+    {
+      "case": "two symmetric shared scores",
+      "quarter": 2,
+      "target": 1e-09,
+      "branch": "lp",
+      "actual_replay": 1e-09,
+      "variance": 1.3999999964000001e-08,
+      "oracle_variance": 1.3999999964e-08
+    },
+    {
+      "case": "two symmetric shared scores",
+      "quarter": 3,
+      "target": 1.5e-09,
+      "branch": "lp",
+      "actual_replay": 1.5e-09,
+      "variance": 1.5999999964e-08,
+      "oracle_variance": 1.5999999964e-08
+    }
+  ],
+  "archived_floors": {
+    "comparisons.csv": 710,
+    "large_frontiers.csv": 180
+  },
+  "reference_columns": {
+    "comparisons.csv": "batch_var",
+    "large_frontiers.csv": "group_var"
+  },
+  "branch_counts": {
+    "comparisons.csv": {
+      "free": 493,
+      "ceiling": 66,
+      "single": 96,
+      "lp": 55
+    },
+    "large_frontiers.csv": {
+      "free": 78,
+      "ceiling": 31,
+      "single": 16,
+      "lp": 55
+    }
+  },
+  "max_abs_variance_error": {
+    "comparisons.csv": 3.197442310920451e-14,
+    "large_frontiers.csv": 1.4210854715202004e-14
+  },
+  "max_abs_variance_error_by_branch": {
+    "comparisons.csv": {
+      "free": 1.4210854715202004e-14,
+      "ceiling": 3.197442310920451e-14,
+      "single": 3.552713678800501e-15,
+      "lp": 1.0658141036401503e-14
+    },
+    "large_frontiers.csv": {
+      "free": 1.4210854715202004e-14,
+      "ceiling": 7.105427357601002e-15,
+      "single": 7.105427357601002e-15,
+      "lp": 7.105427357601002e-15
+    }
+  },
+  "mathoverflow_vertex_3684_fanout_8": [
+    {
+      "encoding": "cap31",
+      "quarter": 1,
+      "target": 1.626018944450615e-10,
+      "branch": "lp",
+      "actual_replay": 1.6260189444506154e-10,
+      "variance": 0.2121695061793567
+    },
+    {
+      "encoding": "cap31",
+      "quarter": 2,
+      "target": 3.25203788890123e-10,
+      "branch": "lp",
+      "actual_replay": 3.252037888901231e-10,
+      "variance": 0.21216950794970277
+    },
+    {
+      "encoding": "cap31",
+      "quarter": 3,
+      "target": 4.878056833351846e-10,
+      "branch": "lp",
+      "actual_replay": 4.878056833351846e-10,
+      "variance": 0.2121695098558998
+    },
+    {
+      "encoding": "log2_floor",
+      "quarter": 1,
+      "target": 1.626018944450615e-10,
+      "branch": "lp",
+      "actual_replay": 1.6260189444506149e-10,
+      "variance": 0.006696476383774182
+    },
+    {
+      "encoding": "log2_floor",
+      "quarter": 2,
+      "target": 3.25203788890123e-10,
+      "branch": "lp",
+      "actual_replay": 3.252037888901229e-10,
+      "variance": 0.00669647646005712
+    },
+    {
+      "encoding": "log2_floor",
+      "quarter": 3,
+      "target": 4.878056833351846e-10,
+      "branch": "lp",
+      "actual_replay": 4.878056833351844e-10,
+      "variance": 0.006696476547696495
+    }
+  ]
+}

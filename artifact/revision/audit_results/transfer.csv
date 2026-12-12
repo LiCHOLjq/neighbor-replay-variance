@@ -1,0 +1,11 @@
+dataset,boundary,coarse_transition,matched,positive_fine_free,infeasible,costly,free
+CollegeMsg.txt.gz,1088735434,1,110,34,25,8,1
+CollegeMsg.txt.gz,1092082671,2,68,14,7,4,3
+CollegeMsg.txt.gz,1095429907,3,48,17,7,3,7
+email-Eu-core-temporal.txt.gz,27783702,1,525,419,50,152,217
+email-Eu-core-temporal.txt.gz,41675553,2,561,447,103,175,169
+email-Eu-core-temporal.txt.gz,55567404,3,0,0,0,0,0
+sx-mathoverflow-a2q.txt.gz,1335420442,1,515,63,23,16,24
+sx-mathoverflow-a2q.txt.gz,1376034169,2,474,53,22,7,24
+sx-mathoverflow-a2q.txt.gz,1416647896,3,437,40,18,2,20
+pooled,,,2738,1087,255,367,465
