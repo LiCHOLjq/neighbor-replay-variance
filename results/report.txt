@@ -1,0 +1,126 @@
+Group                    n  gap   separate      joint excess%  injection independent   priority
+CollegeMsg             270  241   1.663472   1.701642  2.295   3.733520   7.005205   6.429002
+Email-Eu               658  547   0.918947   0.937726  2.043   1.537647   4.297272   3.156967
+MathOverflow           270  265   1.618629   1.687325  4.244   6.490509  14.036535  12.802925
+All                   1198 1053   1.244436   1.278835  2.764   3.148798   7.102567   6.068368
+(0, 0)                1198  895   1.016130   1.035375  1.894
+(0.5, 0.5)            1198  903   1.046607   1.066573  1.908
+(1, 0)                1198 1061   1.210135   1.256286  3.814
+(0, 1)                1198  964   1.050432   1.094391  4.185
+(1, 1)                1198 1053   1.244436   1.278835  2.764
+Unequal               1131 1004   1.245259   1.279138  2.721
+Equal                   67   49   1.230551   1.273727  3.509
+Degree 2-10            178  104   1.543200   1.576532  2.160
+Degree 11-30           585  524   1.308501   1.342554  2.602
+Degree 31-100          396  387   1.017634   1.050505  3.230
+Degree 101-inf          39   38   1.222790   1.282769  4.905
+Log degree <= 12       232  148   1.484286   1.518333  2.294
+Cap degree <= 12       232  168  63.272341  64.893103  2.562
+Log (2,4)               65   50   0.241416   0.245185  1.561
+Outgoing log            11    6   0.919116   0.962622  4.734
+Outgoing cap            11    7  57.006704  60.007245  5.263
+Joint reduction vs injection (%) 59.3866
+Injection strict, brute 1166 45
+Priority brute 41
+Joint increase from zero to full (%) 23.5142
+Median cells, raw cells, histogram ms, LP ms 2084.0 100296.0 0.25851 5.93174
+Median raw/compressed 51.2585
+Largest raw case ('MathOverflow', 6094) 214 315 4508515620 50176
+
+Service      hit1%   hit2%   nested% sample_us total_us  index_B   peak_B output_MAE
+independent    5.68    1.18    100.00     2.099   17.894    37824    10688   0.004638
+priority      26.12    7.72    100.00     2.848   17.770   109640    10072   0.004470
+separate      32.82   11.31     12.22     2.001   16.477  1790688     9248   0.004776
+joint         32.85   11.42    100.00     1.451   15.894  1569240     9392   0.004266
+Expected ceiling hit rates (%) 32.8423 11.4015
+joint minus independent pointwise 95% CI (us) -2.0217 -1.9771
+joint minus priority pointwise 95% CI (us) -1.9006 -1.8496
+joint minus separate pointwise 95% CI (us) -0.613 -0.5518
+Plan ms, joint index ms, priority index ms 251.5347 14.1163 0.223
+Approx. break-even draws vs priority, total and per target 141551 2949
+
+Two layers, same downstream root. All 296 separate TV distances are zero.
+Role fanouts   changed/n   merged_TV  exposure  lower/tied/higher  independent  paired
+r    [1, 2]     55/58    0.024772  0.069705     27/2/0          1.256360  1.251998
+r    [2, 1]     55/58    0.045933  0.139410     27/2/0          1.056487  1.048234
+u    [1, 2]     41/58    0.034660  0.087892     22/0/7          1.073583  1.032636
+u    [2, 1]     41/58    0.063546  0.175784     19/2/8          0.937981  0.919971
+
+Motif [1, 2], seeds, disjoint, ones, zeros
+[0] False 0 1024
+[0] True 0 1024
+[0, 1] False 510 514
+[0, 1] True 0 1024
+Cora merged minus singleton in percentage points, pointwise 95% block intervals
+[8, 2] uniform -0.236 -0.5969 0.1249
+[8, 2] enriched -1.1678 -1.5988 -0.7368
+[2, 8] uniform -0.0163 -0.1429 0.1103
+[2, 8] enriched 0.293 0.1389 0.4471
+
+Independent checks from the stored diagnostics
+Reduction grid, example LPs 963 11
+Sorted endpoints, raw LPs 4792 1590
+Raw max joint error, max constraint violation 5.329070518200751e-15 6.938893903907228e-16
+
+Demand at the ceilings
+(4, 1) strict 1053 separate and joint per request 0.8339520994063363 0.8408580135021821 pooled excess (%) 0.8280948151292977
+(1, 1) strict 1053 separate and joint per request 0.6222180795671708 0.6394175668524514 pooled excess (%) 2.764221717447527
+(1, 4) strict 1053 separate and joint per request 0.4104840597280052 0.4354023090917039 pooled excess (%) 6.07045481381421
+No common minimizer at the two extreme ratios 522 of 1198
+Excess of equal mix of two workloads with one common vs two tuned plans (%) 0.2017465453900327
+{'independent_labeled_programs': 212, 'max_absolute_error_unnormalized': 1.1546319456101628e-14, 'max_constraint_violation': 1.1657341758564144e-15}
+Network   raw  non-loop  incoming-both  changed  selected  mean ceilings (%)
+CollegeMsg 1899 1899 833 826 270 18.8494 3.3962
+Email-Eu 986 986 782 768 658 49.7907 25.0908
+MathOverflow 21688 21594 2513 2513 270 11.33 1.257
+Structural tests {'all_structural': 3, 'both_above_two': 1174, 'compatible_at_zero': 3, 'equal': 67, 'equal_and_interior': 67, 'equal_and_pairs': 3, 'equal_and_singles': 3, 'equal_interior_singles': 3, 'pairs_A': 29, 'pairs_B': 28, 'pairs_both': 4, 'singles_A': 31, 'singles_B': 33, 'singles_both': 5}
+Costs {'replay': 0.24345987315643702, 'replay_vs_joint_zero_pct': 23.514167513281112, 'nesting': 0.03439897457056134, 'nesting_vs_separate_full_pct': 2.764221717447527, 'total': 0.2627047977747261, 'total_vs_separate_zero_pct': 25.853454865535852, 'nesting_share_total_pct': 13.094155440609446, 'nesting_vs_replay_pct': 14.129217322173668, 'replay_on_separate': 0.22830582320416482, 'nesting_at_zero': 0.019244924618289142}
+Equal degree vs all, relative percentage 26.931084442124174
+Injection vs priorities {'injection_lower': 1144, 'joint_lower': 1181, 'replay_higher': 1152, 'injection_equal': 49, 'replay_equal': 46, 'joint_equal': 15, 'injection_higher': 5, 'joint_higher': 2, 'injection_reduction_pct': 48.11129589617041}
+Joint variance greater than priority [{'graph': 'Email-Eu', 'node': 71, 'a': 3, 'b': 3, 'c': 2, 'joint': '5/2', 'gap': '0', 'priority': '5/3', 'common': [4, 5], 'private_A': [6], 'private_B': [3]}, {'graph': 'Email-Eu', 'node': 875, 'a': 3, 'b': 4, 'c': 2, 'joint': '1', 'gap': '0', 'priority': '19/20', 'common': [5, 6], 'private_A': [4], 'private_B': [6, 6]}]
+Support/bound {'n': 2396, 'minimum': 0.023809523809523808, 'median': 0.2727272727272727, 'maximum': 0.75, 'mean': 0.27915283188900186}
+Matrix/bound {'n': 1198, 'minimum': 0.002976190476190476, 'median': 0.0694561157796452, 'maximum': 0.375, 'mean': 0.07879544111144836}
+Prediction r [1, 2] change in means (%) -0.34722 TV/exposure 0.35538 fair-sign reference 1.4901161193847656e-08
+Prediction r [2, 1] change in means (%) -0.78115 TV/exposure 0.32948 fair-sign reference 1.4901161193847656e-08
+Prediction u [1, 2] change in means (%) -3.81405 TV/exposure 0.39435 fair-sign reference 0.008130058646202087
+Prediction u [2, 1] change in means (%) -1.92014 TV/exposure 0.3615 fair-sign reference 0.052238985896110535
+Negative output covariance / positive local covariance among them 15 15
+Method    removed (%)   nested (%)   setup ms
+independent 1.71585 100.0 0.07369
+priority 8.45998 100.0 0.22298
+separate 11.03045 12.21975 440.25238
+joint 11.06936 100.0 265.65103
+Ceiling (%), priority gain captured (%) 11.060934146871647 72.16248351197767
+Joint minus Separate {"sample_us": -0.5500369364420573, "sample_us_ci95": [-0.5602691935771178, -0.5398046793069968], "total_us": -0.5823746643066404, "total_us_ci95": [-0.6129566052768652, -0.5517927233364156], "forward_us": -0.03233772786458333, "forward_us_ci95": [-0.05559379321200214, -0.00908166251716452], "hit1_pp": 0.037129720052083565, "hit1_pp_ci95": [-0.288486858373187, 0.3627462984773541], "hit2_pp": 0.11850992838541644, "hit2_pp_ci95": [-0.11939178572772159, 0.35641164249855445], "sampling_share_pct": 94.44726396140815, "setup_diff_ms": -174.60134342489562}
+Both nested, independent-side product 0.12266209338415028 0.08346022074816718
+Token-path cells {'one': {'pre_mask': 1723, 'allowed': 1189}, 'two': {'pre_mask': 63784, 'allowed': 56110}, 'joint': {'pre_mask': 63784, 'allowed': 42763}}
+Median construction ms {'one': 81.345394, 'two': 317.6886485, 'joint': 243.92674600000004, 'separate': 398.83436600000005}
+full paired joint minus separate us {'mean': -0.5504790242513019, 'ci95': [-0.5687389231681729, -0.5322191253344309]}
+half paired joint minus separate us {'mean': -0.5751125793457035, 'ci95': [-0.5939116766148773, -0.5563134820765296]}
+New summaries checked against stored data. Input-level counts require revision_audit.py.
+
+Demand, common floors and timing sensitivity
+size, conflicts, penalty (%) 1198 522 0.201747
+size, conflicts, penalty (%) 270 76 0.061837
+size, conflicts, penalty (%) 658 235 0.13743
+size, conflicts, penalty (%) 270 211 0.430727
+size, conflicts, penalty (%) 178 20 0.098999
+size, conflicts, penalty (%) 585 229 0.171459
+size, conflicts, penalty (%) 396 239 0.278254
+size, conflicts, penalty (%) 39 34 0.620358
+pooled excess (%) [0.828095, 2.764222, 6.070455]
+CollegeMsg excess (%) [0.687892, 2.294571, 5.330539]
+Email-Eu excess (%) [0.626273, 2.043442, 4.308639]
+MathOverflow excess (%) [1.228184, 4.244143, 9.68645]
+Pooled absolute penalty per request 0.0012874055555084259
+independent mean1, mean2, ratio 4.8648229 2.2377438 2.1739857
+fixed_injection mean1, mean2, ratio 2.1487427 1.0000549 2.1486247
+zero mean1, mean2, ratio 0.7811036 0.2350268 3.3234666
+common_p2 mean1, mean2, ratio 0.7858677 0.269328 2.9178829
+own mean1, mean2, ratio 0.9751081 0.269328 3.620522
+Strict singleton changes under own vs common floors 762
+original Joint and Separate time increases (%) 3.80876 3.83087 paired difference (pp) {'mean': -0.022081555303894718, 'ci95': [-0.14377439634247607, 0.09961128573468664]}
+16 Joint and Separate time increases (%) 4.12055 3.96675 paired difference (pp) {'mean': 0.15340963982181377, 'ci95': [-0.030606608285828646, 0.33742588792945616]}
+64 Joint and Separate time increases (%) 4.18353 4.03571 paired difference (pp) {'mean': 0.14761665292160886, 'ci95': [-0.07402378082138256, 0.3692570866646003]}
+128 Joint and Separate time increases (%) 4.39127 4.38011 paired difference (pp) {'mean': 0.012085362334331162, 'ci95': [-0.3107044100743068, 0.33487513474296915]}
+All summary checks passed.

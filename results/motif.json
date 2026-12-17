@@ -1,0 +1,275 @@
+{
+  "draws_per_cell": 1024,
+  "rows": [
+    {
+      "fanout": [
+        1,
+        2
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": false,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        1,
+        2
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": true,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        1,
+        2
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": false,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        1,
+        2
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": true,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        2,
+        1
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": false,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        2,
+        1
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": true,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        2,
+        1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": false,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        2,
+        1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": true,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        1,
+        1
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": false,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        1,
+        1
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": true,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        1,
+        1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": false,
+      "zeros": 514,
+      "ones": 510,
+      "mean": 0.498046875
+    },
+    {
+      "fanout": [
+        1,
+        1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": true,
+      "zeros": 509,
+      "ones": 515,
+      "mean": 0.5029296875
+    },
+    {
+      "fanout": [
+        2,
+        2
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": false,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        2,
+        2
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": true,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        2,
+        2
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": false,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        2,
+        2
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": true,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        -1,
+        -1
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": false,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        -1,
+        -1
+      ],
+      "seeds": [
+        0
+      ],
+      "disjoint": true,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        -1,
+        -1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": false,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    },
+    {
+      "fanout": [
+        -1,
+        -1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "disjoint": true,
+      "zeros": 1024,
+      "ones": 0,
+      "mean": 0.0
+    }
+  ]
+}

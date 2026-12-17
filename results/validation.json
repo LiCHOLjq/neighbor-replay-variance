@@ -1,0 +1,100 @@
+{
+  "panel": "incoming log score, fanouts 1 and 2",
+  "absolute_tolerance": 1e-08,
+  "passed": true,
+  "raw_labeled_lp": {
+    "maximum_degree": 7,
+    "neighborhoods": 106,
+    "by_graph": {
+      "CollegeMsg": 29,
+      "Email-Eu": 71,
+      "MathOverflow": 6
+    },
+    "floor_rows": 530,
+    "lp_solves": 1590,
+    "comparisons_per_objective": 530,
+    "max_abs_error": {
+      "first": 8.881784197001252e-16,
+      "second": 8.881784197001252e-16,
+      "joint": 5.329070518200751e-15
+    },
+    "max_constraint_violation": 6.938893903907228e-16,
+    "by_floor": [
+      {
+        "ratios": [
+          0,
+          0
+        ],
+        "neighborhoods": 106,
+        "max_abs_error": {
+          "first": 8.881784197001252e-16,
+          "second": 4.440892098500626e-16,
+          "joint": 3.552713678800501e-15
+        }
+      },
+      {
+        "ratios": [
+          0,
+          1
+        ],
+        "neighborhoods": 106,
+        "max_abs_error": {
+          "first": 8.881784197001252e-16,
+          "second": 8.881784197001252e-16,
+          "joint": 3.552713678800501e-15
+        }
+      },
+      {
+        "ratios": [
+          1,
+          0
+        ],
+        "neighborhoods": 106,
+        "max_abs_error": {
+          "first": 8.881784197001252e-16,
+          "second": 4.440892098500626e-16,
+          "joint": 5.329070518200751e-15
+        }
+      },
+      {
+        "ratios": [
+          1,
+          1
+        ],
+        "neighborhoods": 106,
+        "max_abs_error": {
+          "first": 8.881784197001252e-16,
+          "second": 8.881784197001252e-16,
+          "joint": 5.329070518200751e-15
+        }
+      },
+      {
+        "ratios": [
+          0.5,
+          0.5
+        ],
+        "neighborhoods": 106,
+        "max_abs_error": {
+          "first": 8.881784197001252e-16,
+          "second": 6.661338147750939e-16,
+          "joint": 4.440892098500626e-15
+        }
+      }
+    ]
+  },
+  "sorted_single_endpoints": {
+    "neighborhoods": 1198,
+    "by_graph": {
+      "CollegeMsg": 270,
+      "Email-Eu": 658,
+      "MathOverflow": 270
+    },
+    "floor_rows": 4792,
+    "distinct_values": 4792,
+    "csv_comparisons": 9584,
+    "max_abs_error": {
+      "first": 0.0,
+      "second": 0.0
+    }
+  }
+}

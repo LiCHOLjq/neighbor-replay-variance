@@ -1,0 +1,8 @@
+/inputs/
+/local-labels-*/
+/.venv/
+/__pycache__/
+/plot_cache/
+/eps/
+*.pyc
+*.log

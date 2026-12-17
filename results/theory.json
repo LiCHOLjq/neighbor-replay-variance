@@ -1,0 +1,90 @@
+{
+  "reduction": {
+    "instances": 963,
+    "solvable": 744,
+    "unsolvable": 219,
+    "rank_sets_per_side": 377406,
+    "grid": "m=2..4, all ordered weights in 1..3, target=1..sum(weights)+1"
+  },
+  "three_items": {
+    "permutations_per_side": 6,
+    "variables_per_lp": 36,
+    "lp_checks": 3,
+    "separate": [
+      "2/9",
+      "2/9"
+    ],
+    "joint_checks": [
+      {
+        "weights": [
+          1,
+          1
+        ],
+        "joint": "7/9",
+        "gap": "1/3"
+      }
+    ],
+    "max_error": 0.0
+  },
+  "four_items": {
+    "permutations_per_side": 24,
+    "variables_per_lp": 576,
+    "lp_checks": 8,
+    "separate": [
+      "1/4",
+      "0"
+    ],
+    "joint_checks": [
+      {
+        "weights": [
+          1,
+          1
+        ],
+        "joint": "1/3",
+        "gap": "1/12"
+      },
+      {
+        "weights": [
+          1,
+          7
+        ],
+        "joint": "5/6",
+        "gap": "7/12"
+      },
+      {
+        "weights": [
+          1,
+          8
+        ],
+        "joint": "11/12",
+        "gap": "2/3"
+      },
+      {
+        "weights": [
+          1,
+          9
+        ],
+        "joint": "11/12",
+        "gap": "2/3"
+      },
+      {
+        "weights": [
+          1,
+          16
+        ],
+        "joint": "11/12",
+        "gap": "2/3"
+      },
+      {
+        "weights": [
+          3,
+          2
+        ],
+        "joint": "11/12",
+        "gap": "1/6"
+      }
+    ],
+    "max_error": 1.1102230246251565e-16
+  },
+  "total_lp_checks": 11
+}

@@ -1,0 +1,521 @@
+{
+  "demand": {
+    "pooled": {
+      "n": 1198,
+      "strict": 1053,
+      "V1": 0.9751081126324468,
+      "V2": 0.2693280465018948,
+      "ratio_V1_V2": 3.620521981640655,
+      "inverted_means": [
+        0.9751081126324468,
+        0.2693280465018948
+      ],
+      "settings": [
+        {
+          "weights": [
+            4,
+            1
+          ],
+          "length_two_share": 0.2,
+          "separate": 0.8339520994063363,
+          "joint": 0.8408580135021821,
+          "gap": 0.006905914095845798,
+          "excess_pct": 0.8280948151292977
+        },
+        {
+          "weights": [
+            1,
+            1
+          ],
+          "length_two_share": 0.5,
+          "separate": 0.6222180795671708,
+          "joint": 0.6394175668524514,
+          "gap": 0.01719948728528067,
+          "excess_pct": 2.764221717447527
+        },
+        {
+          "weights": [
+            1,
+            4
+          ],
+          "length_two_share": 0.8,
+          "separate": 0.4104840597280052,
+          "joint": 0.4354023090917039,
+          "gap": 0.024918249363698686,
+          "excess_pct": 6.07045481381421
+        }
+      ],
+      "consecutive_changes": [
+        {
+          "gap_increment": 0.010293573189434871,
+          "gap_growth_pct": 149.0544632697776,
+          "excess_increment_pp": 1.9361269023182293,
+          "excess_factor": 3.338049782398317
+        },
+        {
+          "gap_increment": 0.007718762078418018,
+          "gap_growth_pct": 44.877861475694914,
+          "excess_increment_pp": 3.3062330963666824,
+          "excess_factor": 2.196081007358428
+        }
+      ],
+      "gap_factor_80_over_20": 3.6082478029502387,
+      "excess_factor_80_over_20": 7.330627728741878
+    },
+    "by_network": {
+      "CollegeMsg": {
+        "n": 270,
+        "strict": 241,
+        "V1": 1.2962515433563655,
+        "V2": 0.36722042934146326,
+        "ratio_V1_V2": 3.529900407994551,
+        "inverted_means": [
+          1.2962515433563655,
+          0.36722042934146326
+        ],
+        "settings": [
+          {
+            "weights": [
+              4,
+              1
+            ],
+            "length_two_share": 0.2,
+            "separate": 1.110445320553385,
+            "joint": 1.1180839795361497,
+            "gap": 0.0076386589827646114,
+            "excess_pct": 0.6878915009482792
+          },
+          {
+            "weights": [
+              1,
+              1
+            ],
+            "length_two_share": 0.5,
+            "separate": 0.8317359863489143,
+            "joint": 0.8508207629606217,
+            "gap": 0.01908477661170735,
+            "excess_pct": 2.294571465578172
+          },
+          {
+            "weights": [
+              1,
+              4
+            ],
+            "length_two_share": 0.8,
+            "separate": 0.5530266521444437,
+            "joint": 0.5825059527805059,
+            "gap": 0.029479300636062186,
+            "excess_pct": 5.330538866752946
+          }
+        ],
+        "consecutive_changes": [
+          {
+            "gap_increment": 0.011446117628942739,
+            "gap_growth_pct": 149.8445951674114,
+            "excess_increment_pp": 1.6066799646298928,
+            "excess_factor": 3.3356589846146316
+          },
+          {
+            "gap_increment": 0.010394524024354836,
+            "gap_growth_pct": 54.46500232011324,
+            "excess_increment_pp": 3.035967401174774,
+            "excess_factor": 2.323108670494074
+          }
+        ],
+        "gap_factor_80_over_20": 3.8592245972201957,
+        "excess_factor_80_over_20": 7.749098308969709
+      },
+      "Email-Eu": {
+        "n": 658,
+        "strict": 547,
+        "V1": 0.6940789710767026,
+        "V2": 0.22486842633307053,
+        "ratio_V1_V2": 3.08660038403367,
+        "inverted_means": [
+          0.6940789710767026,
+          0.22486842633307053
+        ],
+        "settings": [
+          {
+            "weights": [
+              4,
+              1
+            ],
+            "length_two_share": 0.2,
+            "separate": 0.6002368621279761,
+            "joint": 0.6039959833475529,
+            "gap": 0.0037591212195767403,
+            "excess_pct": 0.6262729693491002
+          },
+          {
+            "weights": [
+              1,
+              1
+            ],
+            "length_two_share": 0.5,
+            "separate": 0.4594736987048865,
+            "joint": 0.4688627764028422,
+            "gap": 0.009389077697955663,
+            "excess_pct": 2.0434418171095654
+          },
+          {
+            "weights": [
+              1,
+              4
+            ],
+            "length_two_share": 0.8,
+            "separate": 0.31871053528179694,
+            "joint": 0.33244262173812045,
+            "gap": 0.01373208645632354,
+            "excess_pct": 4.308639011315371
+          }
+        ],
+        "consecutive_changes": [
+          {
+            "gap_increment": 0.0056299564783789235,
+            "gap_growth_pct": 149.76788854424947,
+            "excess_increment_pp": 1.4171688477604654,
+            "excess_factor": 3.2628612715528207
+          },
+          {
+            "gap_increment": 0.004343008758367878,
+            "gap_growth_pct": 46.255967817941325,
+            "excess_increment_pp": 2.2651971942058053,
+            "excess_factor": 2.108520524166385
+          }
+        ],
+        "gap_factor_80_over_20": 3.6530044268882906,
+        "excess_factor_80_over_20": 6.87980995857675
+      },
+      "MathOverflow": {
+        "n": 270,
+        "strict": 265,
+        "V1": 1.338843108366601,
+        "V2": 0.27978540466635,
+        "ratio_V1_V2": 4.785250002455274,
+        "inverted_means": [
+          1.338843108366601,
+          0.27978540466635
+        ],
+        "settings": [
+          {
+            "weights": [
+              4,
+              1
+            ],
+            "length_two_share": 0.2,
+            "separate": 1.1270315676265508,
+            "joint": 1.1408735876228298,
+            "gap": 0.013842019996278987,
+            "excess_pct": 1.2281838764666821
+          },
+          {
+            "weights": [
+              1,
+              1
+            ],
+            "length_two_share": 0.5,
+            "separate": 0.8093142565164755,
+            "joint": 0.8436627119140697,
+            "gap": 0.03434845539759419,
+            "excess_pct": 4.244143127471887
+          },
+          {
+            "weights": [
+              1,
+              4
+            ],
+            "length_two_share": 0.8,
+            "separate": 0.4915969454064002,
+            "joint": 0.5392152368053384,
+            "gap": 0.04761829139893832,
+            "excess_pct": 9.686449812980952
+          }
+        ],
+        "consecutive_changes": [
+          {
+            "gap_increment": 0.0205064354013152,
+            "gap_growth_pct": 148.14626338372392,
+            "excess_increment_pp": 3.0159592510052042,
+            "excess_factor": 3.4556251786024976
+          },
+          {
+            "gap_increment": 0.013269836001344135,
+            "gap_growth_pct": 38.632991928579045,
+            "excess_increment_pp": 5.442306685509066,
+            "excess_factor": 2.2823098849521815
+          }
+        ],
+        "gap_factor_80_over_20": 3.4401258928782847,
+        "excess_factor_80_over_20": 7.886807503814127
+      }
+    },
+    "descending_excess_order": [
+      [
+        "MathOverflow",
+        "CollegeMsg",
+        "Email-Eu"
+      ],
+      [
+        "MathOverflow",
+        "CollegeMsg",
+        "Email-Eu"
+      ],
+      [
+        "MathOverflow",
+        "CollegeMsg",
+        "Email-Eu"
+      ]
+    ],
+    "inversion_of_rounded_separate": [
+      0.9751066666666667,
+      0.26932333333333336
+    ],
+    "absolute_errors_from_rounding": [
+      1.445965780074319e-06,
+      4.713168561478175e-06
+    ]
+  },
+  "single_plan": {
+    "pooled": {
+      "n": 1198,
+      "strict": 522,
+      "strict_pct": 43.57262103505843,
+      "equality": 676,
+      "zero_tuned_cost": 3,
+      "tuned": 0.638130161296943,
+      "single": 0.6394175668524514,
+      "gap": 0.0012874055555084259,
+      "penalty_pct": 0.2017465453900327,
+      "median_vertex_penalty_pct_given_strict": 0.2917557096896097
+    },
+    "by_network": {
+      "CollegeMsg": {
+        "n": 270,
+        "strict": 76,
+        "strict_pct": 28.14814814814815,
+        "equality": 194,
+        "zero_tuned_cost": 0,
+        "tuned": 0.8502949661583278,
+        "single": 0.8508207629606217,
+        "gap": 0.0005257968022939506,
+        "penalty_pct": 0.06183698871810626,
+        "median_vertex_penalty_pct_given_strict": 0.15630005315588563
+      },
+      "Email-Eu": {
+        "n": 658,
+        "strict": 235,
+        "strict_pct": 35.714285714285715,
+        "equality": 423,
+        "zero_tuned_cost": 3,
+        "tuned": 0.46821930254283667,
+        "single": 0.4688627764028422,
+        "gap": 0.0006434738600055228,
+        "penalty_pct": 0.1374300154886614,
+        "median_vertex_penalty_pct_given_strict": 0.21881879638265178
+      },
+      "MathOverflow": {
+        "n": 270,
+        "strict": 211,
+        "strict_pct": 78.14814814814815,
+        "equality": 59,
+        "zero_tuned_cost": 0,
+        "tuned": 0.8400444122140841,
+        "single": 0.8436627119140697,
+        "gap": 0.003618299699985532,
+        "penalty_pct": 0.4307271910123025,
+        "median_vertex_penalty_pct_given_strict": 0.4285894311546703
+      }
+    },
+    "by_larger_degree": {
+      "2-10": {
+        "n": 178,
+        "strict": 20,
+        "strict_pct": 11.235955056179776,
+        "equality": 158,
+        "zero_tuned_cost": 2,
+        "tuned": 0.7874864168513848,
+        "single": 0.7882660227012153,
+        "gap": 0.0007796058498305689,
+        "penalty_pct": 0.09899927581578806,
+        "median_vertex_penalty_pct_given_strict": 0.4713484268811677,
+        "by_network": {
+          "CollegeMsg": {
+            "n": 47,
+            "strict": 6,
+            "strict_pct": 12.76595744680851,
+            "equality": 41,
+            "zero_tuned_cost": 0,
+            "tuned": 1.1220995058780012,
+            "single": 1.1226398638651678,
+            "gap": 0.0005403579871664978,
+            "penalty_pct": 0.04815597764154505,
+            "median_vertex_penalty_pct_given_strict": 0.5927935882893342
+          },
+          "Email-Eu": {
+            "n": 115,
+            "strict": 10,
+            "strict_pct": 8.695652173913043,
+            "equality": 105,
+            "zero_tuned_cost": 2,
+            "tuned": 0.5707581446427202,
+            "single": 0.5713996215233276,
+            "gap": 0.0006414768806073153,
+            "penalty_pct": 0.11239031569297417,
+            "median_vertex_penalty_pct_given_strict": 0.4713484268811677
+          },
+          "MathOverflow": {
+            "n": 16,
+            "strict": 4,
+            "strict_pct": 25.0,
+            "equality": 12,
+            "zero_tuned_cost": 0,
+            "tuned": 1.362294924335475,
+            "single": 1.3647701227481734,
+            "gap": 0.002475198412698413,
+            "penalty_pct": 0.1816932859751944,
+            "median_vertex_penalty_pct_given_strict": 0.472110104632614
+          }
+        }
+      },
+      "11-30": {
+        "n": 585,
+        "strict": 229,
+        "strict_pct": 39.14529914529915,
+        "equality": 356,
+        "zero_tuned_cost": 1,
+        "tuned": 0.6701277758092009,
+        "single": 0.6712767691455798,
+        "gap": 0.0011489933363788966,
+        "penalty_pct": 0.1714588437990725,
+        "median_vertex_penalty_pct_given_strict": 0.2573605674790468,
+        "by_network": {
+          "CollegeMsg": {
+            "n": 148,
+            "strict": 52,
+            "strict_pct": 35.13513513513514,
+            "equality": 96,
+            "zero_tuned_cost": 0,
+            "tuned": 0.8778628155712083,
+            "single": 0.8784764926110002,
+            "gap": 0.0006136770397919622,
+            "penalty_pct": 0.06990580178437726,
+            "median_vertex_penalty_pct_given_strict": 0.1353105689862237
+          },
+          "Email-Eu": {
+            "n": 340,
+            "strict": 106,
+            "strict_pct": 31.176470588235293,
+            "equality": 234,
+            "zero_tuned_cost": 1,
+            "tuned": 0.4995325274357462,
+            "single": 0.5002192619442768,
+            "gap": 0.0006867345085306118,
+            "penalty_pct": 0.13747543369314322,
+            "median_vertex_penalty_pct_given_strict": 0.23218068436706424
+          },
+          "MathOverflow": {
+            "n": 97,
+            "strict": 71,
+            "strict_pct": 73.19587628865979,
+            "equality": 26,
+            "zero_tuned_cost": 0,
+            "tuned": 0.951133946553505,
+            "single": 0.9547199998214642,
+            "gap": 0.0035860532679591354,
+            "penalty_pct": 0.3770292587025655,
+            "median_vertex_penalty_pct_given_strict": 0.35013494784448174
+          }
+        }
+      },
+      "31-100": {
+        "n": 396,
+        "strict": 239,
+        "strict_pct": 60.35353535353536,
+        "equality": 157,
+        "zero_tuned_cost": 0,
+        "tuned": 0.5237950050319975,
+        "single": 0.5252524832094171,
+        "gap": 0.0014574781774196897,
+        "penalty_pct": 0.2782535464099463,
+        "median_vertex_penalty_pct_given_strict": 0.2609688390380286,
+        "by_network": {
+          "CollegeMsg": {
+            "n": 75,
+            "strict": 18,
+            "strict_pct": 24.0,
+            "equality": 57,
+            "zero_tuned_cost": 0,
+            "tuned": 0.6255635650925814,
+            "single": 0.6259068198836925,
+            "gap": 0.000343254791111078,
+            "penalty_pct": 0.054871288908950024,
+            "median_vertex_penalty_pct_given_strict": 0.11599988591248574
+          },
+          "Email-Eu": {
+            "n": 196,
+            "strict": 116,
+            "strict_pct": 59.183673469387756,
+            "equality": 80,
+            "zero_tuned_cost": 0,
+            "tuned": 0.36532716671663346,
+            "single": 0.3659140910045129,
+            "gap": 0.0005869242878794117,
+            "penalty_pct": 0.16065717016185121,
+            "median_vertex_penalty_pct_given_strict": 0.20081580400897278
+          },
+          "MathOverflow": {
+            "n": 125,
+            "strict": 105,
+            "strict_pct": 84.0,
+            "equality": 20,
+            "zero_tuned_cost": 0,
+            "tuned": 0.7112114394741378,
+            "single": 0.7147024801821418,
+            "gap": 0.0034910407080040126,
+            "penalty_pct": 0.49085834594916683,
+            "median_vertex_penalty_pct_given_strict": 0.40714216393153924
+          }
+        }
+      },
+      ">100": {
+        "n": 39,
+        "strict": 34,
+        "strict_pct": 87.17948717948718,
+        "equality": 5,
+        "zero_tuned_cost": 0,
+        "tuned": 0.637430261362506,
+        "single": 0.6413846089058239,
+        "gap": 0.003954347543317985,
+        "penalty_pct": 0.6203576740874482,
+        "median_vertex_penalty_pct_given_strict": 0.5429299008984926,
+        "by_network": {
+          "Email-Eu": {
+            "n": 7,
+            "strict": 3,
+            "strict_pct": 42.857142857142854,
+            "equality": 4,
+            "zero_tuned_cost": 0,
+            "tuned": 0.1437043478085462,
+            "single": 0.14386278570697764,
+            "gap": 0.00015843789843143733,
+            "penalty_pct": 0.11025268257194297,
+            "median_vertex_penalty_pct_given_strict": 0.07715879042832573
+          },
+          "MathOverflow": {
+            "n": 32,
+            "strict": 31,
+            "strict_pct": 96.875,
+            "equality": 1,
+            "zero_tuned_cost": 0,
+            "tuned": 0.7454328049524347,
+            "single": 0.7502175077305716,
+            "gap": 0.004784702778136917,
+            "penalty_pct": 0.6418690922037197,
+            "median_vertex_penalty_pct_given_strict": 0.5449912049052297
+          }
+        }
+      }
+    }
+  }
+}
